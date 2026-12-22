@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Light Fly — Тест формы поиска</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #f4f0f7 0%, #faf9fc 100%);
+      color: #24192a;
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brand { font-size: 20px; font-weight: 700; color: #6E3F7E; }
+    .back { color: #6E3F7E; text-decoration: none; font-size: 14px; font-weight: 500; }
+    .back:hover { text-decoration: underline; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e6ddeb;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(59, 32, 70, 0.08);
+    }
+    h1 { margin: 0 0 6px; font-size: 22px; }
+    .sub { margin: 0 0 20px; font-size: 14px; color: #63556b; }
+    .widget-box { min-height: 120px; }
+    .b2b-bar {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #eee7f2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      color: #4f4157;
+    }
+    .b2b-bar a {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #6E3F7E;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .note { margin-top: 16px; font-size: 13px; color: #716478; }
+    @media (max-width: 640px) {
+      .card { padding: 16px; border-radius: 16px; }
+      h1 { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">Light Fly · Тест виджета Авиакассы</div>
+      <a class="back" href="./">← Вернуться на основной макет</a>
+    </div>
+
+    <div class="card">
+      <h1>Поиск авиабилетов и отелей</h1>
+      <p class="sub">Тестовая страница для проверки формы ID 17939 на светлом фоне и с телефона.</p>
+
+      <div class="widget-box">
+        <!-- Aviakassa.Partner -->
+        <div id="ak-app-17939"></div>
+        <script defer id="ak-app-script-17939" charset="utf-8" src="https://widgets.aviakassa.com/partner.js" type="text/javascript" ></script>
+        <script charset="utf-8" type="text/javascript">document.getElementById("ak-app-script-17939").addEventListener('load', function() { new Aviakassa.Partner("ak-app-17939", {"showAvia":true,"showRail":false,"showHotel":true,"showAviaTitle":false,"showRailTitle":false,"showHotelTitle":false,"aviaTitle":"Поиск дешевых авиабилетов","railTitle":"","hotelTitle":"","showAviakassaLogo":false,"showLocaleSelect":false,"aviaShowComplexRoute":true,"showAviaAirlinesPrefilter":true,"channelToken":"f325225ee0317e04a87dade59cc54b20a59368e6","id":17939})})</script>
+        <!-- Aviakassa.Partner -->
+      </div>
+
+      <div class="b2b-bar">
+        <span>Подбор для юрлиц, закрывающие документы или чартер: +7 (495) 783-67-15</span>
+        <a href="tel:+74957836715">Связаться с менеджером</a>
+      </div>
+    </div>
+
+    <p class="note">Проверь: подгрузилась ли форма, какого цвета кнопка, удобно ли с телефона и работает ли переход к результатам поиска.</p>
+  </div>
+</body>
+</html>
