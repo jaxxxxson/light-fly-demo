@@ -152,6 +152,225 @@
     }
   }
 </style>
+<style id="ak-theme">
+  /* Палитра Light Fly для виджета и выдачи Авиакассы */
+  #ak-app-17939 {
+    --lf-50: #F8F5FA;
+    --lf-100: #EFE8F5;
+    --lf-200: #DECDE9;
+    --lf-300: #C4A6D8;
+    --lf-400: #A174BE;
+    --lf-500: #7C488C;
+    --lf-600: #5B3266;
+    --lf-700: #4C2756;
+    --lf-800: #3F1E49;
+    --lf-900: #2E1436;
+    --lf-950: #1D0A23;
+    --lf-ink: #1E1824;
+    --lf-muted: #6B5F75;
+    min-height: 0 !important;
+  }
+
+  #ak-app-17939 .Actr-App {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+    color: var(--lf-ink) !important;
+  }
+
+  /* 1. Поля ввода и основной поиск */
+  #ak-app-17939 .FormInput {
+    border-color: var(--lf-200) !important;
+    background-color: #FFFFFF !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease !important;
+  }
+  #ak-app-17939 .FormInput:hover {
+    border-color: var(--lf-300) !important;
+    background-color: #FCF9FE !important;
+  }
+  #ak-app-17939 .FormInput:focus-within {
+    border-color: var(--lf-500) !important;
+    box-shadow: 0 0 0 3px rgba(124, 72, 140, 0.16) !important;
+    position: relative !important;
+    z-index: 3 !important;
+  }
+  #ak-app-17939 .FormInput__Input {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+    color: var(--lf-ink) !important;
+  }
+  #ak-app-17939 .FormInput__Input::placeholder {
+    color: var(--lf-muted) !important;
+  }
+
+  /* 2. Главные CTA-кнопки («Найти билеты», «Новый поиск») */
+  #ak-app-17939 [data-ak-role="cta"] {
+    background: linear-gradient(135deg, #6B3C7A 0%, #5B3266 55%, #4C2756 100%) !important;
+    border-color: #4C2756 !important;
+    color: #FFFFFF !important;
+    border-radius: 14px !important;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0.005em !important;
+    box-shadow: 0 10px 24px -8px rgba(91, 50, 102, 0.45) !important;
+    transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease !important;
+  }
+  #ak-app-17939 [data-ak-role="cta"]:not(:disabled):hover {
+    background: linear-gradient(135deg, #7C488C 0%, #5B3266 50%, #3F1E49 100%) !important;
+    border-color: #3F1E49 !important;
+    box-shadow: 0 12px 28px -6px rgba(63, 30, 73, 0.52) !important;
+    transform: translateY(-1px) !important;
+  }
+  #ak-app-17939 [data-ak-role="cta"]:not(:disabled):active {
+    transform: translateY(0) !important;
+  }
+  #ak-app-17939 [data-ak-role="cta"]:disabled {
+    opacity: 0.55 !important;
+    box-shadow: none !important;
+    cursor: not-allowed !important;
+  }
+
+  /* 3. Кнопки с ценой / покупки в результатах */
+  #ak-app-17939 .Button.Button--primary,
+  #ak-app-17939 [data-ak-role="buy"] {
+    background: linear-gradient(135deg, #6B3C7A 0%, #5B3266 55%, #4C2756 100%) !important;
+    border-color: #4C2756 !important;
+    color: #FFFFFF !important;
+    border-radius: 12px !important;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+    font-weight: 600 !important;
+    box-shadow: 0 8px 20px -8px rgba(91, 50, 102, 0.45) !important;
+    transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease !important;
+  }
+  #ak-app-17939 .Button.Button--primary:not(:disabled):hover,
+  #ak-app-17939 [data-ak-role="buy"]:not(:disabled):hover {
+    background: linear-gradient(135deg, #7C488C 0%, #5B3266 50%, #3F1E49 100%) !important;
+    border-color: #3F1E49 !important;
+    box-shadow: 0 10px 24px -6px rgba(63, 30, 73, 0.52) !important;
+    transform: translateY(-1px) !important;
+  }
+  #ak-app-17939 .Button.Button--primary:not(:disabled):active,
+  #ak-app-17939 [data-ak-role="buy"]:not(:disabled):active {
+    transform: translateY(0) !important;
+  }
+
+  /* 4. Ссылки и акценты (сложный маршрут, Дополнительно, цены в матрице, шаги) */
+  #ak-app-17939 [data-ak-role="link"] {
+    color: var(--lf-600) !important;
+    transition: color 0.16s ease !important;
+  }
+  #ak-app-17939 [data-ak-role="link"]:hover {
+    color: var(--lf-800) !important;
+  }
+  #ak-app-17939 [data-ak-role="accent-bg"] {
+    background-color: var(--lf-600) !important;
+    border-color: var(--lf-600) !important;
+    color: #FFFFFF !important;
+  }
+  #ak-app-17939 [data-ak-ab="all"] {
+    border-color: var(--lf-500) !important;
+  }
+  #ak-app-17939 [data-ak-ab="bottom"] {
+    border-bottom-color: var(--lf-500) !important;
+  }
+
+  /* 5. Окно результатов (#route-modal): фон, кнопка «Закрыть», карточки */
+  #ak-app-17939 #route-modal.RouteModal {
+    background: rgba(29, 10, 35, 0.72) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+  #ak-app-17939 #route-modal .RouteModal__CloseBtn {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    border-radius: 9999px !important;
+    padding: 5px 14px !important;
+    font-family: 'Inter', system-ui, sans-serif !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    transition: background 0.18s ease, border-color 0.18s ease !important;
+  }
+  #ak-app-17939 #route-modal .RouteModal__CloseBtn:hover {
+    background: rgba(255, 255, 255, 0.26) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+  }
+  #ak-app-17939 #route-modal .Card {
+    border-radius: 18px !important;
+    border: 1px solid var(--lf-100) !important;
+    box-shadow: 0 8px 26px -10px rgba(63, 30, 73, 0.16) !important;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  }
+  #ak-app-17939 #route-modal .Card.AviaResult__SearchFilterCard {
+    overflow: visible !important;
+  }
+  #ak-app-17939 #route-modal .Card.AviaResult__SearchCard {
+    border-radius: 12px !important;
+    border-color: var(--lf-200) !important;
+    box-shadow: none !important;
+  }
+  #ak-app-17939 #route-modal .AviaResultList .Card:hover {
+    border-color: var(--lf-200) !important;
+    box-shadow: 0 12px 30px -10px rgba(63, 30, 73, 0.2) !important;
+  }
+
+  /* 6. Панель фильтров и матрица авиакомпаний */
+  #ak-app-17939 .CardFooter.AviaResult__FilterWrapper {
+    background-color: var(--lf-50) !important;
+    border-top: 1px solid var(--lf-100) !important;
+    border-bottom: 1px solid var(--lf-100) !important;
+  }
+  #ak-app-17939 .AviaResultFilter__Button.PillDropdown {
+    background-color: #FFFFFF !important;
+    border: 1px solid var(--lf-200) !important;
+    border-radius: 9999px !important;
+    color: var(--lf-800) !important;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+    font-weight: 500 !important;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
+  }
+  #ak-app-17939 .AviaResultFilter__Button.PillDropdown:hover {
+    background-color: var(--lf-100) !important;
+    border-color: var(--lf-400) !important;
+    color: var(--lf-900) !important;
+  }
+  #ak-app-17939 .AviaResultFilter__Suppliers {
+    border-radius: 14px !important;
+    border-color: var(--lf-100) !important;
+  }
+  #ak-app-17939 .AviaResult__FilterToggler,
+  #ak-app-17939 .AviaResult__FilterToggler button,
+  #ak-app-17939 .AviaResult__FilterToggler a {
+    color: var(--lf-600) !important;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+    font-weight: 500 !important;
+  }
+  #ak-app-17939 .AviaResult__FilterToggler button,
+  #ak-app-17939 .AviaResult__FilterToggler a {
+    background-color: var(--lf-100) !important;
+    border-color: var(--lf-200) !important;
+    border-radius: 0 0 12px 12px !important;
+  }
+  #ak-app-17939 .AviaResult__FilterToggler button:hover,
+  #ak-app-17939 .AviaResult__FilterToggler a:hover {
+    background-color: var(--lf-200) !important;
+    color: var(--lf-800) !important;
+  }
+  #ak-app-17939 .CardSeparator {
+    background-color: var(--lf-100) !important;
+    border-color: var(--lf-100) !important;
+  }
+
+  /* 7. Адаптив */
+  @media (max-width: 640px) {
+    #ak-app-17939 #route-modal .Card {
+      border-radius: 14px !important;
+    }
+    #ak-app-17939 [data-ak-role="cta"] {
+      border-radius: 12px !important;
+    }
+  }
+</style>
 </head>
 <body class="antialiased selection:bg-brand-600 selection:text-white overflow-x-clip">
 
@@ -1236,6 +1455,118 @@
       document.addEventListener("DOMContentLoaded", initAkModalObserver);
     } else {
       initAkModalObserver();
+    }
+  })();
+</script>
+<script id="ak-theme-js">
+  (function () {
+    function parseRgb(str) {
+      if (!str) return null;
+      var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+      if (!m) return null;
+      return {
+        r: parseInt(m[1], 10),
+        g: parseInt(m[2], 10),
+        b: parseInt(m[3], 10),
+        a: m[4] === undefined ? 1 : parseFloat(m[4])
+      };
+    }
+    function isRed(c) {
+      return c && c.a > 0.75 && c.r >= 175 && c.g <= 135 && c.b <= 135 && (c.r - c.g) >= 55 && (c.r - c.b) >= 55;
+    }
+    function isBlue(c) {
+      return c && c.a > 0.7 && c.b >= 155 && c.g >= 70 && (c.b - c.r) >= 65;
+    }
+    function hasOwnText(el) {
+      for (var i = 0; i < el.childNodes.length; i++) {
+        if (el.childNodes[i].nodeType === 3 && el.childNodes[i].nodeValue.trim().length > 0) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    var scheduled = false;
+    function scan() {
+      scheduled = false;
+      var root = document.getElementById("ak-app-17939");
+      if (!root) return;
+
+      var nodes = root.querySelectorAll("button, a, span, div, li, p, b, strong, em, small, label, input[type='submit']");
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        var role = el.getAttribute("data-ak-role");
+        var inLogo = el.closest("[class*='Logo'], [class*='logo']");
+        var inSuppliers = el.closest(".AviaResultFilter__Suppliers");
+        var cs = window.getComputedStyle(el);
+        var bg = parseRgb(cs.backgroundColor);
+        var fg = parseRgb(cs.color);
+
+        if (!role) {
+          var isBtn = el.matches("button, a, input[type='submit'], [role='button'], .Button");
+          if (isBtn && !inLogo) {
+            var rect = el.getBoundingClientRect();
+            if (isRed(bg) && rect.width >= 50 && rect.height >= 26) {
+              el.setAttribute("data-ak-role", "cta");
+              role = "cta";
+            } else if (isBlue(bg) && !el.classList.contains("Button--primary") && rect.width >= 18 && rect.height >= 18) {
+              el.setAttribute("data-ak-role", "buy");
+              role = "buy";
+            }
+          } else if (!inLogo && !inSuppliers && isBlue(bg)) {
+            var r2 = el.getBoundingClientRect();
+            if (r2.width >= 14 && r2.width <= 52 && r2.height >= 14 && r2.height <= 52) {
+              el.setAttribute("data-ak-role", "accent-bg");
+              role = "accent-bg";
+            }
+          }
+
+          if (!role && isBlue(fg) && !inLogo && hasOwnText(el)) {
+            el.setAttribute("data-ak-role", "link");
+            role = "link";
+          }
+        }
+
+        if (!el.getAttribute("data-ak-ab") && !inLogo && !inSuppliers) {
+          var bt = parseFloat(cs.borderTopWidth) > 0 && isBlue(parseRgb(cs.borderTopColor));
+          var br = parseFloat(cs.borderRightWidth) > 0 && isBlue(parseRgb(cs.borderRightColor));
+          var bb = parseFloat(cs.borderBottomWidth) > 0 && isBlue(parseRgb(cs.borderBottomColor));
+          var bl = parseFloat(cs.borderLeftWidth) > 0 && isBlue(parseRgb(cs.borderLeftColor));
+          if (bt && br && bb && bl) {
+            el.setAttribute("data-ak-ab", "all");
+          } else if (bb && !bt && !br && !bl) {
+            el.setAttribute("data-ak-ab", "bottom");
+          }
+        }
+      }
+    }
+
+    function scheduleScan() {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(scan);
+    }
+
+    function init() {
+      var root = document.getElementById("ak-app-17939");
+      if (!root) return;
+      scan();
+      setTimeout(scan, 400);
+      setTimeout(scan, 1200);
+      var obs = new MutationObserver(scheduleScan);
+      obs.observe(root, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["class", "style"]
+      });
+      window.addEventListener("load", scan);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
     }
   })();
 </script>
