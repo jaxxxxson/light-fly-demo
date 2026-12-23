@@ -69,9 +69,19 @@
       border: 2px solid #7C488C;
       animation: pulseRing 2.2s infinite;
     }
+
+    /* Безопасная интеграция виджета Авиакассы */
+    #ak-app-17939 {
+      position: relative;
+      z-index: 20;
+      min-height: 150px;
+      color: #1E1824;
+      text-align: left;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-brand-600 selection:text-white overflow-x-hidden">
+<body class="antialiased selection:bg-brand-600 selection:text-white overflow-x-clip">
 
   <!-- 1. ЛИПКАЯ ШАПКА (STICKY HEADER) -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-100 shadow-xs">
@@ -149,9 +159,9 @@
   </header>
 
   <!-- 2. HERO-СЕКЦИЯ И ФОРМА ПОДБОРА РЕЙСА -->
-  <section id="top" class="relative hero-gradient text-white pt-12 pb-20 lg:pt-16 lg:pb-24 overflow-hidden">
+  <section id="top" class="relative z-20 hero-gradient text-white pt-12 pb-20 lg:pt-16 lg:pb-24">
     <!-- Декоративный орбитальный фон -->
-    <div class="absolute inset-0 pointer-events-none opacity-20">
+    <div class="absolute inset-0 pointer-events-none opacity-20 overflow-hidden">
       <svg class="w-full h-full object-cover" viewBox="0 0 1440 640" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="1140" cy="240" r="330" stroke="white" stroke-width="1" stroke-dasharray="4 6"/>
         <circle cx="1140" cy="240" r="220" stroke="white" stroke-width="0.8"/>
@@ -162,7 +172,7 @@
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Текстовый блок Hero -->
-      <div class="max-w-3xl mb-10">
+      <div class="relative z-10 max-w-3xl mb-10">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-brand-100 text-xs font-medium mb-4">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
           <span>ООО «Лайт-Флай» • Работаем с 2014 года • Москва</span>
@@ -202,15 +212,8 @@
       </div>
 
       <!-- 3. КОМПАКТНАЯ ФОРМА ПОДБОРА / ЗАЯВКИ НА БРОНИРОВАНИЕ -->
-      <div id="booking" class="scroll-mt-24">
-        <!--
-          ======================================================================
-          МЕСТО ДЛЯ ВСТАВКИ РЕАЛЬНОГО ВИДЖЕТА БРОНИРОВАНИЯ (Travelpayouts,
-          Aviasales, Т-Путешествия или B2B-шлюз).
-          Чтобы подключить внешний поисковый модуль, замените контейнер
-          <div id="booking-widget-container">...</div> на код вашего виджета.
-          ======================================================================
-        -->
+      <div id="booking" class="relative z-30 scroll-mt-24">
+        <!-- Виджет поиска Авиакассы (ID 17939) на вкладке «Авиабилеты» + форма заявки для чартеров и ж/д -->
         <div id="booking-widget-container">
           <!-- Вкладки типа билетов -->
           <div class="flex flex-wrap gap-2 mb-3">
@@ -228,7 +231,64 @@
             </button>
           </div>
 
-          <div class="glass-card text-slate-900 rounded-3xl p-5 sm:p-7 shadow-2xl border border-white/70">
+          <div class="glass-card relative z-20 text-slate-900 rounded-3xl p-4 sm:p-6 lg:p-7 shadow-2xl border border-white/70 overflow-visible">
+            <!-- Вкладка «Авиабилеты»: партнёрский виджет Авиакассы (ID 17939) -->
+            <div id="ak-panel-flights">
+              <!-- Aviakassa.Partner -->
+              <div id="ak-app-17939"></div>
+              <script defer id="ak-app-script-17939" charset="utf-8" src="https://widgets.aviakassa.com/partner.js" type="text/javascript"></script>
+              <script charset="utf-8" type="text/javascript">
+                (function () {
+                  function initAviakassaWidget() {
+                    if (window.__ak17939Initialized) return;
+                    if (window.Aviakassa && typeof window.Aviakassa.Partner === 'function') {
+                      window.__ak17939Initialized = true;
+                      new Aviakassa.Partner("ak-app-17939", {
+                        "showAvia": true,
+                        "showRail": false,
+                        "showHotel": true,
+                        "showAviaTitle": false,
+                        "showRailTitle": false,
+                        "showHotelTitle": false,
+                        "aviaTitle": "Поиск дешевых авиабилетов",
+                        "railTitle": "",
+                        "hotelTitle": "",
+                        "showAviakassaLogo": false,
+                        "showLocaleSelect": false,
+                        "aviaShowComplexRoute": true,
+                        "showAviaAirlinesPrefilter": true,
+                        "channelToken": "f325225ee0317e04a87dade59cc54b20a59368e6",
+                        "id": 17939
+                      });
+                    }
+                  }
+
+                  const akScript = document.getElementById("ak-app-script-17939");
+                  if (akScript) {
+                    akScript.addEventListener('load', initAviakassaWidget);
+                  }
+                  if (document.readyState === 'complete') {
+                    initAviakassaWidget();
+                  } else {
+                    window.addEventListener('load', initAviakassaWidget);
+                  }
+                })();
+              </script>
+              <!-- /Aviakassa.Partner -->
+
+              <div class="mt-5 pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p class="text-xs sm:text-sm text-slate-600">
+                  Подбор для юрлиц, закрывающие документы или чартер:
+                  <a href="tel:+74957836715" class="font-bold text-brand-800 hover:text-brand-600 hover:underline whitespace-nowrap">+7 (495) 783-67-15</a>
+                </p>
+                <button type="button" onclick="openChat()" class="shrink-0 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer">
+                  Связаться с менеджером
+                </button>
+              </div>
+            </div>
+
+            <!-- Вкладки «Чартерный авиабилет» и «Ж/д билеты»: ручная заявка менеджеру -->
+            <div id="manual-booking-panel" class="hidden">
             <!-- Верхняя панель: тип маршрута и класс обслуживания -->
             <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-200/80">
               <!-- Переключатель типа маршрута -->
@@ -316,6 +376,7 @@
                 </div>
               </div>
             </form>
+            </div>
           </div>
         </div>
       </div>
@@ -876,7 +937,23 @@
       const current = document.getElementById(`tab-${tab}`);
       current.classList.remove('bg-white/12', 'text-white', 'border', 'border-white/15');
       current.classList.add('bg-white', 'text-brand-800', 'shadow-lg');
-      document.getElementById('bookingFormHint').textContent = tabLabels[tab].hint;
+
+      const akPanel = document.getElementById('ak-panel-flights');
+      const manualPanel = document.getElementById('manual-booking-panel');
+      if (akPanel && manualPanel) {
+        if (tab === 'flights') {
+          akPanel.classList.remove('hidden');
+          manualPanel.classList.add('hidden');
+        } else {
+          akPanel.classList.add('hidden');
+          manualPanel.classList.remove('hidden');
+        }
+      }
+
+      const hintEl = document.getElementById('bookingFormHint');
+      if (hintEl) {
+        hintEl.textContent = tabLabels[tab].hint;
+      }
     }
 
     function setTripType(type) {
@@ -1019,6 +1096,17 @@
     // Онлайн-чат
     function toggleChat() {
       document.getElementById('chatDrawer').classList.toggle('hidden');
+    }
+
+    function openChat() {
+      const drawer = document.getElementById('chatDrawer');
+      if (drawer) {
+        drawer.classList.remove('hidden');
+      }
+      const input = document.getElementById('chatInput');
+      if (input) {
+        input.focus();
+      }
     }
 
     function sendChatMessage(e) {
