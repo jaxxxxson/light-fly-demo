@@ -80,6 +80,78 @@
       font-family: 'Inter', system-ui, sans-serif;
     }
   </style>
+<style id="ak-modal-fix">
+  /* 1. Поднимаем Hero-контейнер поверх шапки и чата, пока открыта выдача Авиакассы */
+  body.ak-modal-open {
+    overflow: hidden !important;
+  }
+  body.ak-modal-open #top,
+  body.ak-modal-open #booking,
+  body.ak-modal-open #booking .glass-card,
+  body.ak-modal-open #ak-app-17939 {
+    z-index: 10000 !important;
+  }
+  body.ak-modal-open #booking .glass-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transform: none !important;
+    filter: none !important;
+    will-change: auto !important;
+  }
+  body.ak-modal-open > header,
+  body.ak-modal-open > .fixed.bottom-5.right-5 {
+    z-index: 1 !important;
+  }
+
+  /* 2. Полноэкранный слой #route-modal и центрирование окна результатов */
+  #ak-app-17939 #route-modal.RouteModal {
+    position: fixed !important;
+    inset: 0 !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 56px 16px 32px !important;
+    box-sizing: border-box !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    transform: none !important;
+    z-index: 2147483000 !important;
+  }
+  #ak-app-17939 #route-modal.RouteModal .RouteModal__Window {
+    position: relative !important;
+    top: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 1200px !important;
+    min-height: 0 !important;
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+  #ak-app-17939 #route-modal.RouteModal .RouteModal__Content {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  @media (max-width: 640px) {
+    #ak-app-17939 #route-modal.RouteModal {
+      padding: 48px 8px 20px !important;
+    }
+  }
+</style>
 </head>
 <body class="antialiased selection:bg-brand-600 selection:text-white overflow-x-clip">
 
@@ -1132,5 +1204,40 @@
       }, 650);
     }
   </script>
+<script id="ak-modal-fix-js">
+  (function () {
+    function syncAkModal() {
+      var modal = document.getElementById("route-modal");
+      var isOpen = false;
+      if (modal) {
+        var cs = window.getComputedStyle(modal);
+        isOpen = cs.display !== "none" && cs.visibility !== "hidden";
+      }
+      if (document.body.classList.contains("ak-modal-open") !== isOpen) {
+        document.body.classList.toggle("ak-modal-open", isOpen);
+      }
+    }
+
+    function initAkModalObserver() {
+      var root = document.getElementById("ak-app-17939");
+      if (!root) return;
+      syncAkModal();
+      var obs = new MutationObserver(syncAkModal);
+      obs.observe(root, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["style", "class", "hidden"]
+      });
+      window.addEventListener("load", syncAkModal);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initAkModalObserver);
+    } else {
+      initAkModalObserver();
+    }
+  })();
+</script>
 </body>
 </html>
